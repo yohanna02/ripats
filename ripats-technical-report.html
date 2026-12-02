@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATBU RIPATS — Technical Report</title>
+    <style>
+        @page { size: A4; margin: 0; }
+        :root {
+            --navy: #1a365d;
+            --blue: #2c5282;
+            --teal: #38b2ac;
+            --ink: #1a202c;
+            --muted: #4a5568;
+            --rule: #cbd5e0;
+            --pale: #edf2f7;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            font: 10.8pt/1.36 "Times New Roman", Georgia, serif;
+            color: var(--ink);
+            background: #e9edf2;
+        }
+        .page {
+            position: relative;
+            width: 210mm;
+            height: 297mm;
+            margin: 8mm auto;
+            padding: 14mm 17mm 14mm;
+            background: white;
+            overflow: hidden;
+            page-break-after: always;
+            break-after: page;
+        }
+        .page:last-child { page-break-after: auto; break-after: auto; }
+        h1, h2, h3, p { margin-top: 0; }
+        h1 {
+            color: var(--navy);
+            font-size: 17pt;
+            line-height: 1.14;
+            margin: 0 0 8px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--teal);
+        }
+        h2 {
+            color: var(--blue);
+            font-size: 12pt;
+            line-height: 1.18;
+            margin: 10px 0 4px;
+        }
+        h3 {
+            color: var(--navy);
+            font-size: 11pt;
+            margin: 7px 0 3px;
+        }
+        p { margin: 0 0 6px; }
+        ul, ol { margin: 4px 0 6px 20px; padding: 0; }
+        li { margin: 0 0 2px; }
+        .running-head {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font: 8pt Arial, sans-serif;
+            letter-spacing: .3px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+        .page-footer {
+            position: absolute;
+            left: 17mm;
+            right: 17mm;
+            bottom: 7mm;
+            border-top: 1px solid var(--rule);
+            padding-top: 2.5mm;
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font: 8pt Arial, sans-serif;
+        }
+        .callout {
+            border-left: 3px solid var(--teal);
+            background: #f1f9f8;
+            padding: 7px 11px;
+            margin: 7px 0;
+            font-size: 10.3pt;
+        }
+        .callout strong { color: var(--navy); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 4px 0 7px;
+            font-size: 9.5pt;
+            line-height: 1.22;
+        }
+        th {
+            padding: 5px 6px;
+            color: white;
+            background: var(--navy);
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 4px 6px;
+            border-bottom: 1px solid #dfe5eb;
+            vertical-align: top;
+        }
+        tbody tr:nth-child(even) { background: #f7fafc; }
+        .cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            padding: 30mm 22mm 16mm;
+        }
+        .crest {
+            width: 38mm;
+            height: 38mm;
+            margin: 0 auto 8mm;
+            display: grid;
+            place-items: center;
+        }
+        .crest img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .cover h1 {
+            border: 0;
+            font-size: 30pt;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+        .acronym {
+            font: 9pt "Courier New", monospace;
+            color: var(--muted);
+            letter-spacing: 2px;
+            margin-bottom: 18mm;
+        }
+        .cover h2 {
+            color: var(--blue);
+            font-size: 16pt;
+            font-weight: normal;
+            margin: 0 0 6px;
+        }
+        .subtitle { color: var(--muted); font-size: 11.5pt; }
+        .cover-meta {
+            width: 122mm;
+            margin: 16mm auto 0;
+            text-align: left;
+            line-height: 1.75;
+            font-size: 10.5pt;
+        }
+        .cover-meta strong {
+            display: inline-block;
+            width: 34mm;
+            color: var(--navy);
+        }
+        .cover-bottom {
+            width: 100%;
+            padding-top: 4mm;
+            border-top: 1px solid var(--rule);
+            color: var(--muted);
+            font-size: 9.5pt;
+        }
+        .screenshot {
+            margin: 6px auto 4px;
+            text-align: center;
+        }
+        .screenshot img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 130mm;
+            object-fit: contain;
+            border: 1px solid #d6ddd9;
+        }
+        .screenshot figcaption {
+            margin-top: 4px;
+            color: var(--muted);
+            font: italic 9pt Arial, sans-serif;
+            text-align: left;
+        }
+        .figure {
+            margin: 4px 0 6px;
+            text-align: center;
+        }
+        .figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 145mm;
+            object-fit: contain;
+        }
+        .figure figcaption {
+            margin-top: 3px;
+            color: var(--muted);
+            font: italic 9pt Arial, sans-serif;
+            text-align: left;
+        }
+        .refs { font-size: 8.8pt; line-height: 1.22; }
+        .refs li { margin-bottom: 3px; overflow-wrap: anywhere; }
+        a { color: var(--blue); }
+        @media print {
+            body { background: white; }
+            .page { margin: 0; box-shadow: none; }
+        }
+        @media screen and (max-width: 800px) {
+            .page { width: 100%; height: auto; min-height: 297mm; margin: 0 0 12px; padding: 18px; overflow: visible; }
+            .cover { min-height: 297mm; }
+            .page-footer { position: static; margin-top: 18px; }
+            .screenshot img, .figure img { max-height: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============== PAGE 1 — COVER ============== -->
+<section class="page cover">
+    <div>
+        <div class="crest"><img src="school_logo.jpg" alt="ATBU Bauchi crest"></div>
+        <h1>ATBU RIPATS</h1>
+        <div class="acronym">RESEARCH · INNOVATION · PATENT · TRACKING · SYSTEM</div>
+        <h2>A Secure Research-Lifecycle Platform</h2>
+        <p class="subtitle">Technical Report · Track F: Education and Campus Systems</p>
+        <div class="cover-meta">
+            <p><strong>Institution</strong> Abubakar Tafawa Balewa University, Bauchi</p>
+            <p><strong>System</strong> Research Innovation, Patent and Tracking System</p>
+            <p><strong>Version</strong> 1.0 · September 2026</p>
+        </div>
+    </div>
+    <div class="cover-bottom">Research protection · Controlled disclosure · Accountable collaboration</div>
+</section>
+
+<!-- ============== PAGE 2 — OVERVIEW ============== -->
+<section class="page">
+    <div class="running-head"><span>ATBU RIPATS</span><span>Overview</span></div>
+    <h1>1. Overview</h1>
+
+    <p>Nigerian universities already operate digital research infrastructure. TETFund's TERAS supports thesis repositories, institutional identity and similarity checking. NgREN's NIRIS supports discovery of institutional research outputs. RIPATS is designed to complement these services, not replace them.</p>
+
+    <p>The project addresses a different need: protecting work that is not ready for open release. Unpublished results, datasets, source code and potential intellectual property need a clear record of ownership, controlled access and traceable handling, while still allowing approved innovation summaries to be discovered.</p>
+
+    <div class="callout"><strong>System purpose.</strong> Register research, record its provenance, classify its sensitivity, verify file integrity and govern access. Patent decisions remain with the university and the relevant IP authorities.</div>
+
+    <h2>1.1 Users and responsibilities</h2>
+    <table>
+        <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+        <tbody>
+            <tr><td>Researcher / student</td><td>Registers work, submits versions and initiates sharing requests.</td></tr>
+            <tr><td>Supervisor</td><td>Verifies the academic relationship and reviews submissions.</td></tr>
+            <tr><td>University / IP officer</td><td>Reviews institutional disclosure and IP-sensitive access.</td></tr>
+            <tr><td>External reviewer</td><td>Finds approved summaries and requests scoped access.</td></tr>
+            <tr><td>Security officer / administrator</td><td>Reviews events and manages configuration with least content access.</td></tr>
+        </tbody>
+    </table>
+
+    <figure class="screenshot">
+        <img src="Institution_overview.jpeg" alt="RIPATS Institution overview screen">
+        <figcaption>Figure 1. Institution overview screen — protected records, access requests, security alerts and recent research activity.</figcaption>
+    </figure>
+
+    <div class="page-footer"><span>ATBU RIPATS · Technical Report</span><span>2 / 5</span></div>
+</section>
+
+<!-- ============== PAGE 3 — SYSTEM BLOCK DIAGRAM ============== -->
+<section class="page">
+    <div class="running-head"><span>ATBU RIPATS</span><span>System Architecture</span></div>
+    <h1>2. System Block Diagram</h1>
+
+    <p>RIPATS is organised in three tiers. The client tier presents the workflows used by researchers, supervisors, officers, reviewers and administrators. The platform tier holds the authorisation decisions, the audit record and the integrity checks. The data tier stores records, files, fingerprints and discovery indexes.</p>
+
+    <p>Every protected action is decided in the platform tier. The client cannot grant itself access, and the audit log is written by the platform regardless of the user interface used.</p>
+
+    <figure class="figure">
+        <img src="figures/fig-system-blocks.png" alt="RIPATS system block diagram showing client, platform and data tiers">
+        <figcaption>Figure 2. System block diagram — three tiers (client / platform / data) with the platform tier highlighted.</figcaption>
+    </figure>
+
+    <h2>2.1 Application stack</h2>
+    <table>
+        <thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+        <tbody>
+            <tr><td>Client</td><td>React</td><td>Research, review and administration interfaces.</td></tr>
+            <tr><td>Backend</td><td>Convex</td><td>Queries, mutations, authorisation and event recording.</td></tr>
+            <tr><td>Files</td><td>Convex storage</td><td>Research artefacts and versioned file metadata.</td></tr>
+        </tbody>
+    </table>
+
+    <div class="page-footer"><span>ATBU RIPATS · Technical Report</span><span>3 / 5</span></div>
+</section>
+
+<!-- ============== PAGE 4 — LIFECYCLE & SECURITY ============== -->
+<section class="page">
+    <div class="running-head"><span>ATBU RIPATS</span><span>Security Design</span></div>
+    <h1>3. Research Lifecycle and Security Model</h1>
+
+    <p>A research record moves from registration through verification, classification and fingerprinting. Approved summaries can then be discovered. Requests for protected material are reviewed before access is granted. Monitoring and audit records continue after approval.</p>
+
+    <h2>3.1 Lifecycle controls</h2>
+    <table>
+        <thead><tr><th>Stage</th><th>Control applied</th></tr></thead>
+        <tbody>
+            <tr><td>Register and verify</td><td>Confirm user identity, affiliation and supervisor relationship.</td></tr>
+            <tr><td>Classify and fingerprint</td><td>Set a sensitivity level and store a SHA-256 hash for each file version.</td></tr>
+            <tr><td>Discover and request</td><td>Expose only approved summaries; external users state a purpose for access.</td></tr>
+            <tr><td>Approve and monitor</td><td>Grant scoped, time-limited access; record reads, downloads and permission changes.</td></tr>
+            <tr><td>Detect and connect</td><td>Flag unusual activity and route approved collaboration through institutional processes.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>3.2 Security controls</h2>
+    <table>
+        <thead><tr><th>Control area</th><th>Minimum implementation</th><th>Risk addressed</th></tr></thead>
+        <tbody>
+            <tr><td>Authentication</td><td>Secure sessions, institutional identity and OTP for sensitive actions.</td><td>Account compromise.</td></tr>
+            <tr><td>Authorization</td><td>Deny by default; role and record-level checks on every protected server request.</td><td>Unapproved or cross-project access.</td></tr>
+            <tr><td>Integrity</td><td>Store and recompute SHA-256 fingerprints for file versions.</td><td>Undetected file changes.</td></tr>
+            <tr><td>Audit</td><td>Record actor, action, resource, result and time, including denied requests.</td><td>Missing incident evidence.</td></tr>
+            <tr><td>File handling</td><td>Validate type and size; scan uploads and isolate file storage.</td><td>Malicious or unsafe uploads.</td></tr>
+            <tr><td>Monitoring</td><td>Rules for repeated login failures, unusual downloads and privilege changes.</td><td>Abnormal use or privilege abuse.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>3.3 Main threat scenarios</h2>
+    <ul>
+        <li><strong>Stolen credentials:</strong> OTP for sensitive actions, login throttling and failure alerts.</li>
+        <li><strong>Insider or API misuse:</strong> enforce resource permissions in backend functions, not in the UI.</li>
+        <li><strong>Overextended external access:</strong> require explicit approval, narrow scope and automatic expiry.</li>
+        <li><strong>File or audit tampering:</strong> compare version hashes and restrict access to audit records.</li>
+    </ul>
+
+    <div class="callout"><strong>Security rule.</strong> A user interface may hide an action, but only a server-side authorisation check can prevent an unauthorised request.</div>
+
+    <div class="page-footer"><span>ATBU RIPATS · Technical Report</span><span>4 / 5</span></div>
+</section>
+
+<!-- ============== PAGE 5 — MVP, CLASSIFICATION, CONCLUSION ============== -->
+<section class="page">
+    <div class="running-head"><span>ATBU RIPATS</span><span>Implementation</span></div>
+    <h1>4. MVP Plan, Data and Conclusion</h1>
+
+    <h2>4.1 Three-week implementation plan</h2>
+    <table>
+        <thead><tr><th>Week</th><th>Work</th><th>Demonstrable result</th></tr></thead>
+        <tbody>
+            <tr><td>1 · Foundation</td><td>Data model, sign-in, authorisation helper and audit-event writer.</td><td>Protected records and logged decisions.</td></tr>
+            <tr><td>2 · Research workflow</td><td>Registration, classification, file versions, hash verification and discovery summaries.</td><td>Researcher submits; approved summary is discoverable.</td></tr>
+            <tr><td>3 · Review and monitoring</td><td>Access requests, time-limited approvals, anomaly rules and dashboard.</td><td>External access is reviewed, recorded and monitored.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>4.2 Research classification</h2>
+    <table>
+        <thead><tr><th>Level</th><th>Example material</th><th>Default access</th></tr></thead>
+        <tbody>
+            <tr><td>Public</td><td>Published work or approved abstract.</td><td>Discoverable.</td></tr>
+            <tr><td>Restricted</td><td>Full academic work for authorised users.</td><td>Permission required.</td></tr>
+            <tr><td>Confidential</td><td>Unpublished results, sensitive datasets or code.</td><td>Explicit approval.</td></tr>
+            <tr><td>IP-sensitive</td><td>Potential patent material before disclosure.</td><td>Institutional / IP review.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>4.3 Core data records</h2>
+    <p>The MVP needs users and institutions, research records, file versions, permissions, access requests, audit events and alerts. Each version links to its research record and fingerprint. Each permission identifies a resource, allowed action and expiry. Audit entries preserve who did what, when and with what outcome.</p>
+
+    <h3>Conclusion</h3>
+    <p>RIPATS complements repository infrastructure by protecting research before publication and documenting controlled disclosure. A focused prototype can demonstrate the full path from registration and integrity verification to a time-limited access decision, without claiming to replace repository, patent or institutional processes.</p>
+
+    <h3>References</h3>
+    <ol class="refs">
+        <li>TETFund TERAS, Services. <a href="https://teras.tetfund.gov.ng/services">teras.tetfund.gov.ng/services</a></li>
+        <li>TETFund TERAS, Partners. <a href="https://teras.tetfund.gov.ng/partners">teras.tetfund.gov.ng/partners</a></li>
+        <li>NgREN, NIRIS project. <a href="https://nirisproject.ngren.edu.ng/">nirisproject.ngren.edu.ng</a></li>
+        <li>NgREN NIRIS repository. <a href="https://niris.ngren.edu.ng/">niris.ngren.edu.ng</a></li>
+        <li>OWASP, Authentication Cheat Sheet. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">cheatsheetseries.owasp.org</a></li>
+        <li>OWASP, Authorization Cheat Sheet. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">cheatsheetseries.owasp.org</a></li>
+        <li>OWASP, Logging Cheat Sheet. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">cheatsheetseries.owasp.org</a></li>
+    </ol>
+
+    <div class="page-footer"><span>ATBU RIPATS · Technical Report</span><span>5 / 5</span></div>
+</section>
+
+</body>
+</html>
